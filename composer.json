@@ -21,7 +21,7 @@
         }
     ],
     "support": {
-        "email": "newtronov@gmail.com"
+        "email": "daniel@kogito.network"
     },
     "require": {
         "php": "^7.2.5 || ^8.0",

@@ -2,7 +2,7 @@
 
 [![Geoip2 Update](https://user-images.githubusercontent.com/25905384/111375423-4631ce00-86af-11eb-81a9-2bc4dab89068.png)](https://www.geodbase-update.com/?utm_source=github&utm_medium=organic&utm_campaign=github_project_page&utm_content=main_banner)
 
-Geoip2 Update is a PHP tool for updating Maxmind GeoLite2 and GeoIP2 databases
+Geoip2 Update is a PHP tool for updating [Maxmind GeoLite2 and GeoIP2](https://www.maxmind.com/en/solutions/ip-geolocation-databases-api-services) databases
 from your script, application or via Composer.
 
 [![Latest Stable Version](https://img.shields.io/packagist/v/danielsreichenbach/geoip2-update)](https://packagist.org/packages/danielsreichenbach/geoip2-update)
@@ -14,18 +14,11 @@ from your script, application or via Composer.
  composer require danielsreichenbach/geoip2-update
 ```
 
-## DOCUMENTATION
-
-You can read the documentation on setting up and using the library, as well as
-learn about new features on the official website.
-
-**Go to documentation -> [GeoIP2 Update Documentation](https://www.geodbase-update.com/?utm_source=github&utm_medium=organic&utm_campaign=github_project_page&utm_content=documentation_link)**
-
 ## FEATURES
 
 ### 1. Updating GeoIP2 databases via Composer
 
-To update Geoip2 databases via Composer, you can set up an update call in your
+To update Geoip2 databases via Composer, you can set up an update call in your 
 `composer.json`.
 
 Each time the `composer update` command is invoked, the library will check for
@@ -40,13 +33,47 @@ dependencies: `composer update danielsreichenbach/geoip2-update`.
 You can use this option to update `GeoIP2` databases from your PHP project, or
 use `cron` on Linux, or use `Task Scheduler` on Windows.
 
+Sample code :
+
+```php
+<?php
+
+$account_id = 'YOUR ACCOUNT ID';
+$key = 'YOUR MAXMIND LICENSE KEY';
+
+require 'vendor/autoload.php'; // if installed with composer, otherwise `require 'src/Client.php';`
+
+// configure
+$client = new \danielsreichenbach\GeoIP2Update\Client(array(
+    'account_id' => $id,
+    'license_key' => $key,
+    'dir' => __DIR__,
+    'editions' => array('GeoLite2-Country'),
+));
+    
+// run update
+$client->run();
+
+    // return update status and errors
+var_dump(
+    array(
+        'update' => $client->updated(),
+        'errors' => $client->errors(),
+    ),
+);
+
+```
+
+
 ### 3. Simple, cross-platform and reliable
 
 Does not depend on the operating system and can be used on hosting services and
 production servers.
 
-## COPYRIGHT AND LICENSE
+## LICENSE
 
-This software is Copyright (c) 2021 by Andrey Tronov.
+Original code by Andrey Tronov published under the MIT License.
+
+This fork is maintained by Daniel S. Reichenbach
 
 This is free software, licensed under the MIT License.
